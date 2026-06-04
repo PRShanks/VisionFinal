@@ -98,8 +98,8 @@ El modelo fue entrenado con **MobileNetV2** preentrenado en ImageNet (Transfer L
 ### Paso 1 — Clonar el repositorio
 
 ```bash
-git clone https://github.com/tu-usuario/detector-somnolencia.git
-cd detector-somnolencia
+git clone https://github.com/tu-usuario/VisionFinal.git
+cd VisionFinal
 ```
 
 ### Paso 2 — Crear entorno virtual con uv
@@ -114,6 +114,9 @@ uv venv
 # Activar el entorno (Windows PowerShell)
 .venv\Scripts\activate
 
+# Activar el entorno (Windows CMD)
+.venv\Scripts\activate.bat
+
 # Activar el entorno (Linux/Mac)
 source .venv/bin/activate
 ```
@@ -124,7 +127,7 @@ source .venv/bin/activate
 uv pip install tensorflow opencv-python numpy
 ```
 
-> **Nota:** TensorFlow pesa ~500MB. La primera instalación puede tardar 2-5 minutos según tu conexión.
+> **Nota:** TensorFlow pesa ~500MB. La primera instalación puede tardar varios minutos según tu conexión.
 
 ### Paso 4 — Verificar que el modelo esté en la carpeta raíz
 
@@ -136,21 +139,34 @@ Asegúrate de que el archivo `modelo_somnolencia_mobilenet.h5` esté en la raíz
 uv run main.py
 ```
 
-Se abrirá una ventana con la cámara. Presiona **Q** para salir.
+Se abrirá una ventana con la cámara en vivo. Presiona **Q** para salir o **ESC** para cerrar.
 
 ---
 
 ## 🗂 Estructura del proyecto
 
 ```
-detector-somnolencia/
+VisionFinal/
 │
 ├── main.py                          # Script principal del detector en tiempo real
 ├── modelo_somnolencia_mobilenet.h5  # Modelo entrenado (MobileNetV2)
-├── pyproject.toml                   # Configuración del proyecto (uv)
+├── pyproject.toml                   # Configuración del proyecto
 ├── .venv/                           # Entorno virtual (no se sube a git)
 └── README.md                        # Este archivo
 ```
+
+---
+
+## ⚡ Ejecución rápida
+
+Si ya tienes Python 3.10+ y las dependencias instaladas, simplemente:
+
+```bash
+.venv\Scripts\activate          # Activar entorno
+uv run main.py                  # Ejecutar detector
+```
+
+Para salir: presiona **Q** o **ESC** en la ventana del detector.
 
 ---
 
