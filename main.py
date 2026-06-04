@@ -17,8 +17,8 @@ import winsound
 # ============================================================
 RUTA_MODELO   = "modelo_somnolencia_mobilenet.h5"
 IMG_SIZE      = (224, 224)
-UMBRAL_PROB   = 0.6
-FRAMES_ALERTA = 15
+UMBRAL_PROB   = 0.83
+FRAMES_ALERTA = 28
 CLASES        = ["nosomnoliento", "somnoliento"]
 
 COLOR_OK      = (0, 200, 0)
@@ -98,8 +98,9 @@ def main():
         print("ERROR: No se pudo abrir la camara")
         return
 
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+    
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
     frames_somnoliento = 0
     ultima_alerta      = 0
@@ -131,11 +132,14 @@ def main():
             # Tomar el rostro más grande
             x, y, w_r, h_r = max(rostros, key=lambda r: r[2] * r[3])
 
-            roi = frame[y:y+h_r, x:x+w_r]
+            # Recortar solo la zona de los ojos (mitad superior del rostro)
+            ojo_y2 = y + h_r // 2
+            roi = frame[y:ojo_y2, x:x+w_r]
 
             if roi.size > 0:
                 img_input  = preprocesar(roi)
                 prediccion = modelo.predict(img_input, verbose=0)
+                print(f"Prob somnoliento: {float(prediccion[0][0]):.3f}")
                 
 
                 # Detectar si es salida softmax (2) o sigmoide (1)
