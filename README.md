@@ -34,7 +34,7 @@ El sistema captura video desde la webcam, detecta el rostro del conductor en cad
 
 ---
 
-## 🔄 Pipeline
+##  Pipeline
 
 ```
 Webcam
@@ -74,7 +74,7 @@ El modelo fue entrenado con **MobileNetV2** preentrenado en ImageNet (Transfer L
 
 ---
 
-## 🛠 Requisitos
+##  Requisitos
 
 ### Sistema operativo
 - Windows 10/11 (el sistema de alertas usa `winsound`, exclusivo de Windows)
@@ -140,7 +140,7 @@ Se abrirá una ventana con la cámara. Presiona **Q** para salir.
 
 ---
 
-## 🗂 Estructura del proyecto
+##  Estructura del proyecto
 
 ```
 detector-somnolencia/
@@ -218,7 +218,7 @@ COOLDOWN_ALERTA = 5          # Segundos mínimos entre alertas sonoras consecuti
 
 ---
 
-## 🛠 Tecnologías
+##  Tecnologías
 
 | Tecnología | Uso |
 |---|---|
@@ -262,6 +262,6 @@ Esto es normal. TensorFlow no usa GPU en Windows nativo a partir de la versión 
 
 ---
 
-## 📄 Licencia
+##  Licencia
 
 Proyecto académico — Universidad Autónoma de Occidente, 2026.
